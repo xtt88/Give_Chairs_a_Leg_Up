@@ -4,17 +4,37 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Spatial Homeostat — Lounge</title>
-        <link rel="stylesheet" href="style.css?v=2">
+        <link rel="stylesheet" href="style.css?v=7">
     </head>
     <body>
         <header>
-            <small>ARCHITECTURE AND CYBERNETIC</small>
+            <small>Architecture and Cybernetic</small>
+            <svg class="orbit" viewBox="0 0 320 124" aria-hidden="true">
+                <circle cx="160" cy="62" r="59" fill="#c0f500"/>
+                <g fill="none" stroke="currentColor">
+                    <ellipse cx="66" cy="62" rx="53" ry="59" transform="rotate(-48 66 62)"/>
+                    <ellipse cx="81" cy="62" rx="53" ry="59" transform="rotate(-40 81 62)"/>
+                    <ellipse cx="96" cy="62" rx="53" ry="59" transform="rotate(-32 96 62)"/>
+                    <ellipse cx="111" cy="62" rx="53" ry="59" transform="rotate(-24 111 62)"/>
+                    <ellipse cx="126" cy="62" rx="53" ry="59" transform="rotate(-16 126 62)"/>
+                    <ellipse cx="141" cy="62" rx="53" ry="59" transform="rotate(-8 141 62)"/>
+                    <ellipse cx="156" cy="62" rx="53" ry="59" transform="rotate(0 156 62)"/>
+                    <ellipse cx="171" cy="62" rx="53" ry="59" transform="rotate(8 171 62)"/>
+                    <ellipse cx="186" cy="62" rx="53" ry="59" transform="rotate(16 186 62)"/>
+                    <ellipse cx="201" cy="62" rx="53" ry="59" transform="rotate(24 201 62)"/>
+                    <ellipse cx="216" cy="62" rx="53" ry="59" transform="rotate(32 216 62)"/>
+                    <ellipse cx="231" cy="62" rx="53" ry="59" transform="rotate(40 231 62)"/>
+                    <ellipse cx="246" cy="62" rx="53" ry="59" transform="rotate(48 246 62)"/>
+                    <ellipse cx="261" cy="62" rx="53" ry="59" transform="rotate(56 261 62)"/>
+                    <path d="M0 62H320 M160 0V124" stroke-dasharray="3 4"/>
+                </g>
+            </svg>
             <h1>Give Chairs a Leg Up</h1>
             <p>A lounge shaped by the collective memory of its occupants.</p>
         </header>
         <nav class="tabs">
-            <button id="labTab">01 · Learning Lab</button>
-            <button id="designTab">02 · Design Application</button>
+            <button id="labTab"><span>01</span> Learning Lab</button>
+            <button id="designTab"><span>02</span> Design Application</button>
         </nav>
         <main id="lab">
             <section>
@@ -49,5 +69,4 @@
                 </div>
                 <div id="labMetrics"></div>
                 <p class="hint">Both layouts are generated without locked chairs using the same deterministic candidate sequence.</p>
-            </div>
-        </section><aside><h2>Collective memory</h2><label>Memory influence <strong id="weightLabel">100%</strong><input id="weight" type="range" min="0" max="100" value="100"></label><p class="hint">Change influence to regenerate unsubmitted chairs.</p><div id="metrics"></div><h2>Learning rate</h2><label><select id="mode"><option value="fast">Fast demo learning</option><option value="average">Cumulative average</option></select></label><label>Rate <strong id="rateLabel">35%</strong><input id="rate" type="range" min="5" max="80" value="35"></label><p class="hint">Fast mode emphasizes recent feedback. Cumulative mode uses all recorded observations.</p><h2>Learning history</h2><canvas id="history" width="340" height="180"></canvas><div id="legend"></div><h2>Viability</h2><div id="viability"></div><button id="reset">Reset memory</button></aside></main><section id="design" hidden><h2>Transfer collective memory</h2><p>Apply relational preferences to a different lounge. Original location heatmap is excluded.</p><div class="bar"><label>Map <select id="map"><option value="linear">Linear Lounge</option><option value="corner">L-shaped Lounge</option><option value="compact">Compact Lounge</option></select></label><label>Occupants <input id="designCount" type="number" min="2" max="8" value="6"></label><button id="designGenerate">Generate designs</button></div><label>Memory influence <strong id="designWeightLabel">100%</strong><input id="designWeight" type="range" min="0" max="100" value="100"></label><p id="designStatus"></p><div class="compare"><div><h3>Default design</h3><canvas id="designBefore" width="720" height="540"></canvas></div><div><h3>Learned design</h3><canvas id="designAfter" width="720" height="540"></canvas></div></div><div id="designMetrics"></div></section><footer>Feedback → learning → regulation. Geometric preference proxies, not validated occupant research or building-code compliance.</footer><script src="model.js"></script><script src="app.js"></script></body></html>
+        </section><aside><h2>Collective memory</h2><label>Memory influence <strong id="weightLabel">100%</strong><input id="weight" type="range" min="0" max="100" value="100"></label><p class="hint">Change influence to regenerate unsubmitted chairs.</p><div id="metrics"></div><h2>Learning rate</h2><label><select id="mode"><option value="fast">Fast demo learning</option><option value="average">Cumulative average</option></select></label><label>Rate <strong id="rateLabel">35%</strong><input id="rate" type="range" min="5" max="80" value="35"></label><p class="hint">Fast mode emphasizes recent feedback. Cumulative mode uses all recorded observations.</p><h2>Learning history</h2><canvas id="history" width="340" height="180"></canvas><div id="legend"></div><h2>Viability</h2><div id="viability"></div><button id="reset">Reset memory</button></aside></main><section id="design" hidden><h2>Transfer collective memory</h2><p>Apply relational preferences to a different lounge. Original location heatmap is excluded.</p><div class="bar"><label>Map <select id="map"><option value="linear">Linear Lounge</option><option value="corner">L-shaped Lounge</option><option value="compact">Compact Lounge</option></select></label><label>Occupants <input id="designCount" type="number" min="2" max="8" value="6"></label><button id="designGenerate">Generate designs</button></div><label>Memory influence <strong id="designWeightLabel">100%</strong><input id="designWeight" type="range" min="0" max="100" value="100"></label><p id="designStatus"></p><div class="compare"><div><h3>Default design</h3><canvas id="designBefore" width="720" height="540"></canvas></div><div><h3>Learned design</h3><canvas id="designAfter" width="720" height="540"></canvas></div></div><div id="designMetrics"></div></section><footer>Feedback → learning → regulation. Geometric preference proxies, not validated occupant research or building-code compliance.</footer><script src="model.js"></script><script src="app.js?v=10"></script></body></html>
