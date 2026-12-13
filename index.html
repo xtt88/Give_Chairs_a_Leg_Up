@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Spatial Homeostat — Lounge</title>
+        <link rel="stylesheet" href="style.css?v=2">
+    </head>
+    <body>
+        <header>
+            <small>ARCHITECTURE AND CYBERNETIC</small>
+            <h1>Give Chairs a Leg Up</h1>
+            <p>A lounge shaped by the collective memory of its occupants.</p>
+        </header>
+        <nav class="tabs">
+            <button id="labTab">01 · Learning Lab</button>
+            <button id="designTab">02 · Design Application</button>
+        </nav>
+        <main id="lab">
+            <section>
+                <div class="bar">
+                    <label>Occupants <input id="count" type="number" min="2" max="8" value="4"></label>
+                    <button id="generate">New group</button>
+                </div>
+                <div class="bar">
+                    <label><input id="heat" type="checkbox" checked> Memory map</label>
+                    <label><input id="overlay" type="checkbox" checked> Personal space & orientation</label>
+                </div>
+                <canvas id="room" width="720" height="540" aria-label="Interactive lounge plan"></canvas>
+                <p id="status" role="status"></p>
+                <div class="bar">
+                    <label>Occupant <select id="person"></select></label>
+                    <button id="left">Rotate −15°</button>
+                    <button id="right">Rotate +15°</button>
+                    <button id="submit">Submit feedback</button>
+                </div>
+                <p class="hint">Drag your chair, rotate it, then submit once per group. Submitted chairs stay fixed while others adapt.</p>
+                <div id="feedback"></div>
+                <div id="comparison">
+                    <h2>Same population · different memory</h2>
+                    <div class="compare"><div>
+                        <h3>Default model</h3>
+                        <canvas id="before" width="720" height="540"></canvas>
+                    </div>
+                    <div>
+                        <h3>Learned model</h3>
+                        <canvas id="after" width="720" height="540"></canvas>
+                    </div>
+                </div>
+                <div id="labMetrics"></div>
+                <p class="hint">Both layouts are generated without locked chairs using the same deterministic candidate sequence.</p>
+            </div>
+        </section><aside><h2>Collective memory</h2><label>Memory influence <strong id="weightLabel">100%</strong><input id="weight" type="range" min="0" max="100" value="100"></label><p class="hint">Change influence to regenerate unsubmitted chairs.</p><div id="metrics"></div><h2>Learning rate</h2><label><select id="mode"><option value="fast">Fast demo learning</option><option value="average">Cumulative average</option></select></label><label>Rate <strong id="rateLabel">35%</strong><input id="rate" type="range" min="5" max="80" value="35"></label><p class="hint">Fast mode emphasizes recent feedback. Cumulative mode uses all recorded observations.</p><h2>Learning history</h2><canvas id="history" width="340" height="180"></canvas><div id="legend"></div><h2>Viability</h2><div id="viability"></div><button id="reset">Reset memory</button></aside></main><section id="design" hidden><h2>Transfer collective memory</h2><p>Apply relational preferences to a different lounge. Original location heatmap is excluded.</p><div class="bar"><label>Map <select id="map"><option value="linear">Linear Lounge</option><option value="corner">L-shaped Lounge</option><option value="compact">Compact Lounge</option></select></label><label>Occupants <input id="designCount" type="number" min="2" max="8" value="6"></label><button id="designGenerate">Generate designs</button></div><label>Memory influence <strong id="designWeightLabel">100%</strong><input id="designWeight" type="range" min="0" max="100" value="100"></label><p id="designStatus"></p><div class="compare"><div><h3>Default design</h3><canvas id="designBefore" width="720" height="540"></canvas></div><div><h3>Learned design</h3><canvas id="designAfter" width="720" height="540"></canvas></div></div><div id="designMetrics"></div></section><footer>Feedback → learning → regulation. Geometric preference proxies, not validated occupant research or building-code compliance.</footer><script src="model.js"></script><script src="app.js"></script></body></html>
